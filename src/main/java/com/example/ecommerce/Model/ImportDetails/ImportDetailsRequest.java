@@ -6,18 +6,13 @@ import java.time.LocalDate;
 public record ImportDetailsRequest(
 
         Long userId,
-
         LocalDate dateDate,
-
         Long scrapTypeId,
-
         Long importerId,
-
         String thirdPartyExporter,
-
         BigDecimal weight,
-
-        BigDecimal perKgRate
+        BigDecimal perKgRate,
+        BigDecimal netWeightAmount
 
 ) {
 }

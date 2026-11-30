@@ -39,63 +39,56 @@ public class ImportDetailsServiceImp implements ImportDetailsService {
     @Transactional
     public ImportDetails createImport(ImportDetailsRequest request) {
 
-        // Validate user
         if (request.userId() == null) {
             throw new RuntimeException("User ID is required");
         }
 
-        // Validate date
         if (request.dateDate() == null) {
             throw new RuntimeException("Import date is required");
         }
 
-        // Validate scrap type
         if (request.scrapTypeId() == null) {
             throw new RuntimeException("Scrap type is required");
         }
 
-        // Validate weight
         if (request.weight() == null ||
                 request.weight().compareTo(BigDecimal.ZERO) <= 0) {
             throw new RuntimeException("Weight must be greater than zero");
         }
 
-        // Validate rate
         if (request.perKgRate() == null ||
                 request.perKgRate().compareTo(BigDecimal.ZERO) < 0) {
             throw new RuntimeException("Per KG rate cannot be negative");
         }
 
-        // Fetch user
+        if (request.netWeightAmount() == null ||
+                request.netWeightAmount().compareTo(BigDecimal.ZERO) < 0) {
+            throw new RuntimeException("Net weight amount is required");
+        }
+
         User user = userRepository.findById(request.userId())
-                .orElseThrow(() ->
-                        new RuntimeException("User not found"));
+                .orElseThrow(() -> new RuntimeException("User not found"));
 
-        // Fetch scrap type
-        ScrapType scrapType = scrapTypeRepository.findById(
-                        request.scrapTypeId())
-                .orElseThrow(() ->
-                        new RuntimeException("Scrap type not found"));
+        ScrapType scrapType = scrapTypeRepository.findById(request.scrapTypeId())
+                .orElseThrow(() -> new RuntimeException("Scrap type not found"));
 
-        // Create import
         ImportDetails importDetails = new ImportDetails();
 
         importDetails.setUser(user);
         importDetails.setDateDate(request.dateDate());
         importDetails.setScrapType(scrapType);
 
-        // Importer is optional
+        // Optional importer
         if (request.importerId() != null) {
 
-            Customer importer = customerRepository.findById(
-                            request.importerId())
+            Customer importer = customerRepository.findById(request.importerId())
                     .orElseThrow(() ->
                             new RuntimeException("Importer not found"));
 
             importDetails.setImporter(importer);
         }
 
-        // Third party exporter is optional
+        // Optional third-party exporter
         if (request.thirdPartyExporter() != null &&
                 !request.thirdPartyExporter().isBlank()) {
 
@@ -106,12 +99,8 @@ public class ImportDetailsServiceImp implements ImportDetailsService {
         importDetails.setWeight(request.weight());
         importDetails.setPerKgRate(request.perKgRate());
 
-        // Calculate total amount
-        BigDecimal totalAmount = request.weight()
-                .multiply(request.perKgRate())
-                .setScale(2, java.math.RoundingMode.HALF_UP);
-
-        importDetails.setNetWeightAmount(totalAmount);
+        // Get amount directly from frontend
+        importDetails.setNetWeightAmount(request.netWeightAmount());
 
         return importRepository.save(importDetails);
     }
