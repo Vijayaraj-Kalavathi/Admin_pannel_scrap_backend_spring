@@ -1,0 +1,41 @@
+package com.example.ecommerce.Controller;
+
+
+import com.example.ecommerce.Model.ImportDetails.ImportDetails;
+import com.example.ecommerce.Model.ImportDetails.ImportDetailsRequest;
+import com.example.ecommerce.Service.ImportDetails.ImportDetailsService;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
+
+@RestController
+@RequestMapping("/import")
+@CrossOrigin(origins = "http://localhost:3000")
+public class ImportDetailsController {
+
+    private final ImportDetailsService importDetailsService;
+
+    public ImportDetailsController(
+            ImportDetailsService importDetailsService) {
+
+        this.importDetailsService = importDetailsService;
+    }
+
+    @PostMapping("/create")
+    public ResponseEntity<?> createImport(
+            @RequestBody ImportDetailsRequest request) {
+
+        ImportDetails savedImport =
+                importDetailsService.createImport(request);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(
+                Map.of(
+                        "message", "Import details created successfully",
+                        "id", savedImport.getId()
+                )
+        );
+    }
+}
