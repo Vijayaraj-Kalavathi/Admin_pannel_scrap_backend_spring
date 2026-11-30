@@ -2,6 +2,7 @@ package com.example.ecommerce.Service.ImportDetails;
 
 import com.example.ecommerce.Model.Customer;
 import com.example.ecommerce.Model.ImportDetails.ImportDetails;
+import com.example.ecommerce.Model.ImportDetails.ImportDetailsFilterRequest;
 import com.example.ecommerce.Model.ImportDetails.ImportDetailsRequest;
 import com.example.ecommerce.Model.ScrapType;
 import com.example.ecommerce.Model.User;
@@ -14,6 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Service
 public class ImportDetailsServiceImp implements ImportDetailsService {
@@ -103,5 +105,23 @@ public class ImportDetailsServiceImp implements ImportDetailsService {
         importDetails.setNetWeightAmount(request.netWeightAmount());
 
         return importRepository.save(importDetails);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ImportDetails> getImports(ImportDetailsFilterRequest request) {
+
+        if (request.userId() == null) {
+            throw new RuntimeException("User ID is required");
+        }
+
+        if (request.date() == null ) {
+            throw new RuntimeException("From date and To date are required");
+        }
+
+        return importRepository.findByUser_IdAndDateDate(
+                request.userId(),
+                request.date()
+        );
     }
 }

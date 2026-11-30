@@ -2,6 +2,7 @@ package com.example.ecommerce.Controller;
 
 
 import com.example.ecommerce.Model.ImportDetails.ImportDetails;
+import com.example.ecommerce.Model.ImportDetails.ImportDetailsFilterRequest;
 import com.example.ecommerce.Model.ImportDetails.ImportDetailsRequest;
 import com.example.ecommerce.Service.ImportDetails.ImportDetailsService;
 
@@ -13,7 +14,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/import")
-@CrossOrigin(origins = "http://localhost:3000")
+//@CrossOrigin(origins = "http://localhost:3000")
 public class ImportDetailsController {
 
     private final ImportDetailsService importDetailsService;
@@ -36,6 +37,15 @@ public class ImportDetailsController {
                         "message", "Import details created successfully",
                         "id", savedImport.getId()
                 )
+        );
+    }
+
+    @PostMapping("/list")
+    public ResponseEntity<?> getImports(
+            @RequestBody ImportDetailsFilterRequest request) {
+
+        return ResponseEntity.ok(
+                importDetailsService.getImports(request)
         );
     }
 }
