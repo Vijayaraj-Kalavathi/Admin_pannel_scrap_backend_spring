@@ -11,7 +11,7 @@ import java.util.List;
 @Repository
 public interface ImportDetailsRepository
         extends JpaRepository<ImportDetails, Long> {
-    List<ImportDetails> findByUser_IdAndDateDate(
+    List<ImportDetails> findByUser_IdAndDateDateOrderByIdDesc(
             Long userId,
             LocalDate date
     );

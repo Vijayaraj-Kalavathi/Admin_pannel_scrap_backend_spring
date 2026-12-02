@@ -119,7 +119,7 @@ public class ImportDetailsServiceImp implements ImportDetailsService {
             throw new RuntimeException("From date and To date are required");
         }
 
-        return importRepository.findByUser_IdAndDateDate(
+        return importRepository.findByUser_IdAndDateDateOrderByIdDesc(
                 request.userId(),
                 request.date()
         );
