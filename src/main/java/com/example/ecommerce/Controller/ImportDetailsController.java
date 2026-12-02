@@ -48,4 +48,34 @@ public class ImportDetailsController {
                 importDetailsService.getImports(request)
         );
     }
+
+    @PutMapping("/update/{id}")
+    public ResponseEntity<?> updateImport(
+            @PathVariable Long id,
+            @RequestBody ImportDetailsRequest request) {
+
+        ImportDetails updatedImport =
+                importDetailsService.updateImport(id, request);
+
+        return ResponseEntity.ok(
+                Map.of(
+                        "message", "Import details updated successfully",
+                        "id", updatedImport.getId()
+                )
+        );
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<?> deleteImport(
+            @PathVariable Long id) {
+
+        importDetailsService.deleteImport(id);
+
+        return ResponseEntity.ok(
+                Map.of(
+                        "message", "Import details deleted successfully",
+                        "id", id
+                )
+        );
+    }
 }

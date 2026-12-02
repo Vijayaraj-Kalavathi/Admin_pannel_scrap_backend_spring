@@ -124,4 +124,101 @@ public class ImportDetailsServiceImp implements ImportDetailsService {
                 request.date()
         );
     }
+
+
+    @Override
+    @Transactional
+    public ImportDetails updateImport(
+            Long id,
+            ImportDetailsRequest request) {
+
+        // Check whether import record exists
+        ImportDetails importDetails = importRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Import details not found"));
+
+        // Validate request
+        if (request.userId() == null) {
+            throw new RuntimeException("User ID is required");
+        }
+
+        if (request.dateDate() == null) {
+            throw new RuntimeException("Import date is required");
+        }
+
+        if (request.scrapTypeId() == null) {
+            throw new RuntimeException("Scrap type is required");
+        }
+
+        if (request.weight() == null ||
+                request.weight().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new RuntimeException("Weight must be greater than zero");
+        }
+
+        if (request.perKgRate() == null ||
+                request.perKgRate().compareTo(BigDecimal.ZERO) < 0) {
+            throw new RuntimeException("Per KG rate cannot be negative");
+        }
+
+        if (request.netWeightAmount() == null ||
+                request.netWeightAmount().compareTo(BigDecimal.ZERO) < 0) {
+            throw new RuntimeException("Net weight amount is required");
+        }
+
+        // Get user
+        User user = userRepository.findById(request.userId())
+                .orElseThrow(() ->
+                        new RuntimeException("User not found"));
+
+        // Get scrap type
+        ScrapType scrapType = scrapTypeRepository.findById(
+                request.scrapTypeId()
+        ).orElseThrow(() ->
+                new RuntimeException("Scrap type not found"));
+
+        // Update existing fields
+        importDetails.setUser(user);
+        importDetails.setDateDate(request.dateDate());
+        importDetails.setScrapType(scrapType);
+
+        // Optional importer
+        if (request.importerId() != null) {
+
+            Customer importer = customerRepository.findById(
+                    request.importerId()
+            ).orElseThrow(() ->
+                    new RuntimeException("Importer not found"));
+
+            importDetails.setImporter(importer);
+
+        } else {
+            importDetails.setImporter(null);
+        }
+
+        // Optional third-party exporter
+        importDetails.setThirdPartyExporter(
+                request.thirdPartyExporter() != null &&
+                        !request.thirdPartyExporter().isBlank()
+                        ? request.thirdPartyExporter().trim()
+                        : null
+        );
+
+        importDetails.setWeight(request.weight());
+        importDetails.setPerKgRate(request.perKgRate());
+        importDetails.setNetWeightAmount(request.netWeightAmount());
+
+        return importRepository.save(importDetails);
+    }
+
+
+    @Override
+    @Transactional
+    public void deleteImport(Long id) {
+
+        ImportDetails importDetails = importRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Import details not found"));
+
+        importRepository.delete(importDetails);
+    }
 }

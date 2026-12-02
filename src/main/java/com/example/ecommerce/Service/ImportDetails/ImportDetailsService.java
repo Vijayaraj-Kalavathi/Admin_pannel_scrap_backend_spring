@@ -11,4 +11,11 @@ public interface ImportDetailsService {
 
     ImportDetails createImport(ImportDetailsRequest request);
     List<ImportDetails> getImports(ImportDetailsFilterRequest request);
+
+    ImportDetails updateImport(
+            Long id,
+            ImportDetailsRequest request
+    );
+
+    void deleteImport(Long id);
 }
