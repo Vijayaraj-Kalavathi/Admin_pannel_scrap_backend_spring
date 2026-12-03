@@ -54,8 +54,7 @@ public class PaymentDetailServiceImp implements PaymentDetailService {
 
     @Override
     public List<PaymentDetails> getPaymentsByUserId(Long userId) {
-
-        return paymentRepository.findByUser_Id(userId);
+        return paymentRepository.findByUser_IdOrderByIdDesc(userId);
     }
 
     @Override

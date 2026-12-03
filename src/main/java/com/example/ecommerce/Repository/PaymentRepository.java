@@ -8,8 +8,7 @@ import java.util.Optional;
 
 public interface PaymentRepository
         extends JpaRepository<PaymentDetails, Long> {
-    List<PaymentDetails> findByUser_Id(Long userId);
+    List<PaymentDetails> findByUser_IdOrderByIdDesc(Long userId);
 
-    Optional<PaymentDetails> findByIdAndUser_Id(
-            Long id, Long userId);
+    Optional<PaymentDetails> findByIdAndUser_Id(Long id, Long userId);
 }
