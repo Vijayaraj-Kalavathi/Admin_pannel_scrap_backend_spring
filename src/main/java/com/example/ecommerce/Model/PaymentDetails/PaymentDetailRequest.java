@@ -6,8 +6,10 @@ import java.time.LocalDate;
 public class PaymentDetailRequest {
 
     private LocalDate receivedDate;
-    private Long scrapItemId;
+    private Long customerId;
     private BigDecimal amount;
+    private Long userId;
+    private String paymentMode;
 
     public LocalDate getReceivedDate() {
         return receivedDate;
@@ -17,12 +19,12 @@ public class PaymentDetailRequest {
         this.receivedDate = receivedDate;
     }
 
-    public Long getScrapItemId() {
-        return scrapItemId;
+    public Long getCustomerId() {
+        return customerId;
     }
 
-    public void setScrapItemId(Long scrapItemId) {
-        this.scrapItemId = scrapItemId;
+    public void setCustomerId(Long customerId) {
+        this.customerId = customerId;
     }
 
     public BigDecimal getAmount() {
@@ -33,13 +35,19 @@ public class PaymentDetailRequest {
         this.amount = amount;
     }
 
-    private Long userId;
-
     public Long getUserId() {
         return userId;
     }
 
     public void setUserId(Long userId) {
         this.userId = userId;
+    }
+
+    public String getPaymentMode() {
+        return paymentMode;
+    }
+
+    public void setPaymentMode(String paymentMode) {
+        this.paymentMode = paymentMode;
     }
 }

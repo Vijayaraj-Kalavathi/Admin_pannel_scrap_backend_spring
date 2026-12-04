@@ -1,9 +1,9 @@
 package com.example.ecommerce.Model.PaymentDetails;
 
-
-import com.example.ecommerce.Model.ScrapItem;
+import com.example.ecommerce.Model.Customer;
 import com.example.ecommerce.Model.User;
 import jakarta.persistence.*;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
@@ -23,11 +23,14 @@ public class PaymentDetails {
     private User user;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "scrap_item_id", nullable = false)
-    private ScrapItem scrapItem;
+    @JoinColumn(name = "customer_id", nullable = false)
+    private Customer customer;
 
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal amount;
+
+    @Column(name = "payment_mode")
+    private String paymentMode;
 
     public Long getId() {
         return id;
@@ -45,12 +48,12 @@ public class PaymentDetails {
         this.receivedDate = receivedDate;
     }
 
-    public ScrapItem getScrapItem() {
-        return scrapItem;
+    public Customer getCustomer() {
+        return customer;
     }
 
-    public void setScrapItem(ScrapItem scrapItem) {
-        this.scrapItem = scrapItem;
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
     }
 
     public BigDecimal getAmount() {
@@ -67,5 +70,13 @@ public class PaymentDetails {
 
     public void setUser(User user) {
         this.user = user;
+    }
+
+    public String getPaymentMode() {
+        return paymentMode;
+    }
+
+    public void setPaymentMode(String paymentMode) {
+        this.paymentMode = paymentMode;
     }
 }
