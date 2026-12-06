@@ -1,11 +1,10 @@
 package com.example.ecommerce.Service.ImportDetails;
 
-import com.example.ecommerce.Model.Customer;
+import com.example.ecommerce.Model.*;
 import com.example.ecommerce.Model.ImportDetails.ImportDetails;
 import com.example.ecommerce.Model.ImportDetails.ImportDetailsFilterRequest;
 import com.example.ecommerce.Model.ImportDetails.ImportDetailsRequest;
-import com.example.ecommerce.Model.ScrapType;
-import com.example.ecommerce.Model.User;
+import com.example.ecommerce.Model.ImportDetails.ImportPrintDetails;
 import com.example.ecommerce.Repository.CustomerRepository;
 import com.example.ecommerce.Repository.ImportDetailsRepository;
 import com.example.ecommerce.Repository.ScrapTypeRepository;
@@ -15,7 +14,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 public class ImportDetailsServiceImp implements ImportDetailsService {
@@ -220,5 +222,36 @@ public class ImportDetailsServiceImp implements ImportDetailsService {
                         new RuntimeException("Import details not found"));
 
         importRepository.delete(importDetails);
+    }
+
+    @Override
+    public Map<String, List<ImportDetails>> getImportPrintDetails(
+            ImportPrintDetails request) {
+
+        // Mandatory validation
+        if (request.getUsers_id() == null) {
+            throw new RuntimeException("User ID is mandatory");
+        }
+
+        if (request.getDate() == null) {
+            throw new RuntimeException("Date is mandatory");
+        }
+
+        // Fetch records
+        List<ImportDetails> importList =
+                importRepository.findImportPrintDetails(
+                        request.getUsers_id(),
+                        request.getDate(),
+                        request.getScraptype_id(),
+                        request.getCustomers_id()
+                );
+
+        // Group records based on ScrapType
+        return importList.stream()
+                .collect(Collectors.groupingBy(
+                        item -> item.getScrapType().getScrapName(),
+                        LinkedHashMap::new,
+                        Collectors.toList()
+                ));
     }
 }

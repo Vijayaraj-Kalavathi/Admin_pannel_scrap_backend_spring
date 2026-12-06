@@ -4,12 +4,14 @@ package com.example.ecommerce.Controller;
 import com.example.ecommerce.Model.ImportDetails.ImportDetails;
 import com.example.ecommerce.Model.ImportDetails.ImportDetailsFilterRequest;
 import com.example.ecommerce.Model.ImportDetails.ImportDetailsRequest;
+import com.example.ecommerce.Model.ImportDetails.ImportPrintDetails;
 import com.example.ecommerce.Service.ImportDetails.ImportDetailsService;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -77,5 +79,20 @@ public class ImportDetailsController {
                         "id", id
                 )
         );
+    }
+
+    @PostMapping("/print")
+    public ResponseEntity<?> getImportPrintDetails(
+            @RequestBody ImportPrintDetails request) {
+
+        try {
+            Map<String, List<ImportDetails>> response =
+                    importDetailsService.getImportPrintDetails(request);
+
+            return ResponseEntity.ok(response);
+
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 }
