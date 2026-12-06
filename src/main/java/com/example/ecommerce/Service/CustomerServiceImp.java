@@ -55,7 +55,7 @@ public class CustomerServiceImp implements CustomerService {
 
         return customerrepository.findByCustomerIdAndStatus(id, "ACTIVE")
                 .orElseThrow(() ->
-                        new RuntimeException("Active Customer not found"));
+                        new IllegalArgumentException("Active Customer not found"));
     }
 
   @Override
@@ -64,7 +64,7 @@ public class CustomerServiceImp implements CustomerService {
       Customer existCustomer = customerrepository
               .findByCustomerIdAndStatus(id, "ACTIVE")
               .orElseThrow(() ->
-                      new RuntimeException("Active Customer not found"));
+                      new IllegalArgumentException("Active Customer not found"));
 
       existCustomer.setCustomer_Name(customer.getCustomer_Name());
       existCustomer.setAddress(customer.getAddress());
@@ -80,7 +80,7 @@ public class CustomerServiceImp implements CustomerService {
         Customer customer = customerrepository
                 .findByCustomerIdAndStatus(id, "ACTIVE")
                 .orElseThrow(() ->
-                        new RuntimeException("Active Customer not found"));
+                        new IllegalArgumentException("Active Customer not found"));
 
         customer.setStatus("INACTIVE");
 

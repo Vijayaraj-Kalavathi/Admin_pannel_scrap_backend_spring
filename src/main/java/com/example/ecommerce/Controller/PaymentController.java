@@ -36,7 +36,7 @@ public class PaymentController {
                     )
             );
 
-        } catch (RuntimeException e) {
+        } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(
                     java.util.Map.of("message", e.getMessage())
             );
@@ -68,7 +68,7 @@ public class PaymentController {
                     )
             );
 
-        } catch (RuntimeException e) {
+        } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(
                     java.util.Map.of("message", e.getMessage())
             );
@@ -89,7 +89,7 @@ public class PaymentController {
                     )
             );
 
-        } catch (RuntimeException e) {
+        } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(
                     java.util.Map.of("message", e.getMessage())
             );

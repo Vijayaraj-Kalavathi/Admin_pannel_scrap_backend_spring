@@ -44,37 +44,37 @@ public class ImportDetailsServiceImp implements ImportDetailsService {
     public ImportDetails createImport(ImportDetailsRequest request) {
 
         if (request.userId() == null) {
-            throw new RuntimeException("User ID is required");
+            throw new IllegalArgumentException("User ID is required");
         }
 
         if (request.dateDate() == null) {
-            throw new RuntimeException("Import date is required");
+            throw new IllegalArgumentException("Import date is required");
         }
 
         if (request.scrapTypeId() == null) {
-            throw new RuntimeException("Scrap type is required");
+            throw new IllegalArgumentException("Scrap type is required");
         }
 
         if (request.weight() == null ||
                 request.weight().compareTo(BigDecimal.ZERO) <= 0) {
-            throw new RuntimeException("Weight must be greater than zero");
+            throw new IllegalArgumentException("Weight must be greater than zero");
         }
 
         if (request.perKgRate() == null ||
                 request.perKgRate().compareTo(BigDecimal.ZERO) < 0) {
-            throw new RuntimeException("Per KG rate cannot be negative");
+            throw new IllegalArgumentException("Per KG rate cannot be negative");
         }
 
         if (request.netWeightAmount() == null ||
                 request.netWeightAmount().compareTo(BigDecimal.ZERO) < 0) {
-            throw new RuntimeException("Net weight amount is required");
+            throw new IllegalArgumentException("Net weight amount is required");
         }
 
         User user = userRepository.findById(request.userId())
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
 
         ScrapType scrapType = scrapTypeRepository.findById(request.scrapTypeId())
-                .orElseThrow(() -> new RuntimeException("Scrap type not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Scrap type not found"));
 
         ImportDetails importDetails = new ImportDetails();
 
@@ -87,7 +87,7 @@ public class ImportDetailsServiceImp implements ImportDetailsService {
 
             Customer importer = customerRepository.findById(request.importerId())
                     .orElseThrow(() ->
-                            new RuntimeException("Importer not found"));
+                            new IllegalArgumentException("Importer not found"));
 
             importDetails.setImporter(importer);
         }
@@ -114,11 +114,11 @@ public class ImportDetailsServiceImp implements ImportDetailsService {
     public List<ImportDetails> getImports(ImportDetailsFilterRequest request) {
 
         if (request.userId() == null) {
-            throw new RuntimeException("User ID is required");
+            throw new IllegalArgumentException("User ID is required");
         }
 
         if (request.date() == null ) {
-            throw new RuntimeException("From date and To date are required");
+            throw new IllegalArgumentException("From date and To date are required");
         }
 
         return importRepository.findByUser_IdAndDateDateOrderByIdDesc(
@@ -137,46 +137,46 @@ public class ImportDetailsServiceImp implements ImportDetailsService {
         // Check whether import record exists
         ImportDetails importDetails = importRepository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("Import details not found"));
+                        new IllegalArgumentException("Import details not found"));
 
         // Validate request
         if (request.userId() == null) {
-            throw new RuntimeException("User ID is required");
+            throw new IllegalArgumentException("User ID is required");
         }
 
         if (request.dateDate() == null) {
-            throw new RuntimeException("Import date is required");
+            throw new IllegalArgumentException("Import date is required");
         }
 
         if (request.scrapTypeId() == null) {
-            throw new RuntimeException("Scrap type is required");
+            throw new IllegalArgumentException("Scrap type is required");
         }
 
         if (request.weight() == null ||
                 request.weight().compareTo(BigDecimal.ZERO) <= 0) {
-            throw new RuntimeException("Weight must be greater than zero");
+            throw new IllegalArgumentException("Weight must be greater than zero");
         }
 
         if (request.perKgRate() == null ||
                 request.perKgRate().compareTo(BigDecimal.ZERO) < 0) {
-            throw new RuntimeException("Per KG rate cannot be negative");
+            throw new IllegalArgumentException("Per KG rate cannot be negative");
         }
 
         if (request.netWeightAmount() == null ||
                 request.netWeightAmount().compareTo(BigDecimal.ZERO) < 0) {
-            throw new RuntimeException("Net weight amount is required");
+            throw new IllegalArgumentException("Net weight amount is required");
         }
 
         // Get user
         User user = userRepository.findById(request.userId())
                 .orElseThrow(() ->
-                        new RuntimeException("User not found"));
+                        new IllegalArgumentException("User not found"));
 
         // Get scrap type
         ScrapType scrapType = scrapTypeRepository.findById(
                 request.scrapTypeId()
         ).orElseThrow(() ->
-                new RuntimeException("Scrap type not found"));
+                new IllegalArgumentException("Scrap type not found"));
 
         // Update existing fields
         importDetails.setUser(user);
@@ -189,7 +189,7 @@ public class ImportDetailsServiceImp implements ImportDetailsService {
             Customer importer = customerRepository.findById(
                     request.importerId()
             ).orElseThrow(() ->
-                    new RuntimeException("Importer not found"));
+                    new IllegalArgumentException("Importer not found"));
 
             importDetails.setImporter(importer);
 
@@ -219,7 +219,7 @@ public class ImportDetailsServiceImp implements ImportDetailsService {
 
         ImportDetails importDetails = importRepository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("Import details not found"));
+                        new IllegalArgumentException("Import details not found"));
 
         importRepository.delete(importDetails);
     }
@@ -230,11 +230,11 @@ public class ImportDetailsServiceImp implements ImportDetailsService {
 
         // Mandatory validation
         if (request.getUsers_id() == null) {
-            throw new RuntimeException("User ID is mandatory");
+            throw new IllegalArgumentException("User ID is mandatory");
         }
 
         if (request.getDate() == null) {
-            throw new RuntimeException("Date is mandatory");
+            throw new IllegalArgumentException("Date is mandatory");
         }
 
         // Fetch records

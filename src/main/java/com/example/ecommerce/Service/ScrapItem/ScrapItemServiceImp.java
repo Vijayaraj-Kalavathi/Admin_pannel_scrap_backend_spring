@@ -50,7 +50,7 @@ public class ScrapItemServiceImp implements ScrapItemService {
 
     @Override
     public ScrapItem getScrapItemById(Long id){
-        return scrapitemrepository.findById(id).orElseThrow(()-> new RuntimeException("ScrapItem not found"));
+        return scrapitemrepository.findById(id).orElseThrow(()-> new IllegalArgumentException("ScrapItem not found"));
     }
 
     @Override
@@ -66,7 +66,7 @@ public class ScrapItemServiceImp implements ScrapItemService {
 
 //    @Override
 //    public ScrapItem updateScrapItemById(Long id, ScrapItem scrapitem){
-//        ScrapItem existscrapItem = scrapitemrepository.findById(id).orElseThrow(()-> new RuntimeException("ScrapItem not found"));
+//        ScrapItem existscrapItem = scrapitemrepository.findById(id).orElseThrow(()-> new IllegalArgumentException("ScrapItem not found"));
 //        existscrapItem.setDate(scrapitem.getDate());
 //        existscrapItem.setScrapType(scrapitem.getScrapType());
 //        existscrapItem.setQuantity(scrapitem.getQuantity());
@@ -81,7 +81,7 @@ public class ScrapItemServiceImp implements ScrapItemService {
         ScrapItem existingScrapItem = scrapitemrepository
                 .findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("ScrapItem not found with id: " + id));
+                        new IllegalArgumentException("ScrapItem not found with id: " + id));
 
         // Step 2: Get the ScrapType ID from the request payload
         Long scrapTypeId = scrapitem.getScrapType().getId();
@@ -90,7 +90,7 @@ public class ScrapItemServiceImp implements ScrapItemService {
         ScrapType existingScrapType = scraptyperepository
                 .findById(scrapTypeId)
                 .orElseThrow(() ->
-                        new RuntimeException("ScrapType not found with id: " + scrapTypeId));
+                        new IllegalArgumentException("ScrapType not found with id: " + scrapTypeId));
 
         // Step 4: Update ScrapItem fields
         existingScrapItem.setDate(scrapitem.getDate());
@@ -107,7 +107,7 @@ public class ScrapItemServiceImp implements ScrapItemService {
         Customer existingCustomer = customerRepository
                 .findById(CustomerId)
                 .orElseThrow(() ->
-                        new RuntimeException("Customer not found with id: " + CustomerId));
+                        new IllegalArgumentException("Customer not found with id: " + CustomerId));
 
         // Assign the actual Customer entity
         existingScrapItem.setCustomer(existingCustomer);
@@ -119,7 +119,7 @@ public class ScrapItemServiceImp implements ScrapItemService {
         User existingUser = userRepository
                 .findById(UserId)
                 .orElseThrow(() ->
-                        new RuntimeException("User not found with id: " + UserId));
+                        new IllegalArgumentException("User not found with id: " + UserId));
 
         // Assign the actual User entity
         existingScrapItem.setUser(existingUser);
@@ -131,7 +131,7 @@ public class ScrapItemServiceImp implements ScrapItemService {
     @Override
     public ScrapItem deleteScrapItemById(Long id){
         ScrapItem scrapType = scrapitemrepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("ScrapItem not found"));
+                .orElseThrow(() -> new IllegalArgumentException("ScrapItem not found"));
 
         scrapitemrepository.deleteById(id);
 

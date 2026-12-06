@@ -57,7 +57,7 @@ public class ScrapTypeServiceImp implements ScrapTypeService{
 
         return scraptyperepository.findByIdAndStatus(id, "ACTIVE")
                 .orElseThrow(() ->
-                        new RuntimeException("Active ScrapType not found"));
+                        new IllegalArgumentException("Active ScrapType not found"));
     }
 
     // UPDATE
@@ -67,7 +67,7 @@ public class ScrapTypeServiceImp implements ScrapTypeService{
         ScrapType existscrapType = scraptyperepository
                 .findByIdAndStatus(id, "ACTIVE")
                 .orElseThrow(() ->
-                        new RuntimeException("Active ScrapType not found"));
+                        new IllegalArgumentException("Active ScrapType not found"));
 
         existscrapType.setScrapName(scraptype.getScrapName());
         existscrapType.setDescription(scraptype.getDescription());
@@ -82,7 +82,7 @@ public class ScrapTypeServiceImp implements ScrapTypeService{
         ScrapType scrapType = scraptyperepository
                 .findByIdAndStatus(id, "ACTIVE")
                 .orElseThrow(() ->
-                        new RuntimeException("Active ScrapType not found"));
+                        new IllegalArgumentException("Active ScrapType not found"));
 
         scrapType.setStatus("INACTIVE");
 

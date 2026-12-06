@@ -33,7 +33,7 @@ public class UserServiceImp implements UserService {
 
         // Check username already exists
         if (userRepository.findByUsername(user.getUsername()).isPresent()) {
-            throw new RuntimeException("Username already exists");
+            throw new IllegalArgumentException("Username already exists");
         }
         // Never trust the role supplied by the client
         user.setRole("USER");
@@ -52,7 +52,7 @@ public class UserServiceImp implements UserService {
 
         return userRepository.findByUsername(username)
                 .orElseThrow(() ->
-                        new RuntimeException("User not found")
+                        new IllegalArgumentException("User not found")
                 );
     }
 
@@ -60,7 +60,7 @@ public class UserServiceImp implements UserService {
     public User registerAdmin(User user) {
 
         if (userRepository.findByUsername(user.getUsername()).isPresent()) {
-            throw new RuntimeException("AdminUsername already exists");
+            throw new IllegalArgumentException("AdminUsername already exists");
         }
 
         // Assign ADMIN explicitly
@@ -81,7 +81,7 @@ public class UserServiceImp implements UserService {
         User user = userRepository
                 .findByUsername(username)
                 .orElseThrow(() ->
-                        new RuntimeException(
+                        new IllegalArgumentException(
                                 "Invalid username or password"
                         )
                 );
@@ -94,7 +94,7 @@ public class UserServiceImp implements UserService {
                 );
 
         if (!passwordMatch) {
-            throw new RuntimeException(
+            throw new IllegalArgumentException(
                     "Invalid username or password"
             );
         }

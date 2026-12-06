@@ -39,12 +39,12 @@ public class PaymentDetailServiceImp implements PaymentDetailService {
         Customer customer = customerRepository
                 .findById(request.getCustomerId())
                 .orElseThrow(() ->
-                        new RuntimeException("Customer not found"));
+                        new IllegalArgumentException("Customer not found"));
 
         User user = userRepository
                 .findById(request.getUserId())
                 .orElseThrow(() ->
-                        new RuntimeException("User not found"));
+                        new IllegalArgumentException("User not found"));
 
         PaymentDetails payment = new PaymentDetails();
 
@@ -72,12 +72,12 @@ public class PaymentDetailServiceImp implements PaymentDetailService {
         PaymentDetails payment = paymentRepository
                 .findByIdAndUser_Id(id, request.getUserId())
                 .orElseThrow(() ->
-                        new RuntimeException("Payment not found"));
+                        new IllegalArgumentException("Payment not found"));
 
         Customer customer = customerRepository
                 .findById(request.getCustomerId())
                 .orElseThrow(() ->
-                        new RuntimeException("Customer not found"));
+                        new IllegalArgumentException("Customer not found"));
 
         payment.setReceivedDate(request.getReceivedDate());
         payment.setCustomer(customer);
@@ -93,7 +93,7 @@ public class PaymentDetailServiceImp implements PaymentDetailService {
         PaymentDetails payment = paymentRepository
                 .findByIdAndUser_Id(id, userId)
                 .orElseThrow(() ->
-                        new RuntimeException("Payment not found"));
+                        new IllegalArgumentException("Payment not found"));
 
         paymentRepository.delete(payment);
     }
@@ -101,20 +101,20 @@ public class PaymentDetailServiceImp implements PaymentDetailService {
     private void validateRequest(PaymentDetailRequest request) {
 
         if (request.getUserId() == null) {
-            throw new RuntimeException("User ID is required");
+            throw new IllegalArgumentException("User ID is required");
         }
 
         if (request.getCustomerId() == null) {
-            throw new RuntimeException("Customer ID is required");
+            throw new IllegalArgumentException("Customer ID is required");
         }
 
         if (request.getReceivedDate() == null) {
-            throw new RuntimeException("Received date is required");
+            throw new IllegalArgumentException("Received date is required");
         }
 
         if (request.getAmount() == null ||
                 request.getAmount().compareTo(BigDecimal.ZERO) <= 0) {
-            throw new RuntimeException("Amount must be greater than zero");
+            throw new IllegalArgumentException("Amount must be greater than zero");
         }
     }
 }
