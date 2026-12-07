@@ -13,9 +13,20 @@ import java.util.List;
 @Repository
 public interface ImportDetailsRepository
         extends JpaRepository<ImportDetails, Long> {
-    List<ImportDetails> findByUser_IdAndDateDateOrderByIdDesc(
-            Long userId,
-            LocalDate date
+
+    @Query("""
+    SELECT i FROM ImportDetails i
+    WHERE i.user.id = :userId
+    AND i.dateDate = :date
+    AND (:scrapTypeId IS NULL OR i.scrapType.id = :scrapTypeId)
+    AND (:customerId IS NULL OR i.importer.customer_id = :customerId)
+    ORDER BY i.id DESC
+""")
+    List<ImportDetails> findImportsByOptionalFilters(
+            @Param("userId") Long userId,
+            @Param("date") LocalDate date,
+            @Param("scrapTypeId") Long scrapTypeId,
+            @Param("customerId") Long customerId
     );
 
     @Query("""

@@ -12,7 +12,6 @@ import java.util.Map;
 public interface ImportDetailsService {
 
     ImportDetails createImport(ImportDetailsRequest request);
-    List<ImportDetails> getImports(ImportDetailsFilterRequest request);
 
     ImportDetails updateImport(
             Long id,
@@ -23,5 +22,9 @@ public interface ImportDetailsService {
 
     Map<String, List<ImportDetails>> getImportPrintDetails(
             ImportPrintDetails request
+    );
+
+    List<ImportDetails> getImportsByFilters(
+            ImportDetailsFilterRequest request
     );
 }

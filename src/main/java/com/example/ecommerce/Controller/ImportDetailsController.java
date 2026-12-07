@@ -43,11 +43,11 @@ public class ImportDetailsController {
     }
 
     @PostMapping("/list")
-    public ResponseEntity<?> getImports(
+    public ResponseEntity<?> getImportsByFilters(
             @RequestBody ImportDetailsFilterRequest request) {
 
         return ResponseEntity.ok(
-                importDetailsService.getImports(request)
+                importDetailsService.getImportsByFilters(request)
         );
     }
 

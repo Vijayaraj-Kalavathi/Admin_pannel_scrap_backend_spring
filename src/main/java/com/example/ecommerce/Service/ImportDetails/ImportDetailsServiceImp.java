@@ -111,22 +111,24 @@ public class ImportDetailsServiceImp implements ImportDetailsService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<ImportDetails> getImports(ImportDetailsFilterRequest request) {
+    public List<ImportDetails> getImportsByFilters(
+            ImportDetailsFilterRequest request) {
 
         if (request.userId() == null) {
             throw new IllegalArgumentException("User ID is required");
         }
 
-        if (request.date() == null ) {
-            throw new IllegalArgumentException("From date and To date are required");
+        if (request.date() == null) {
+            throw new IllegalArgumentException("Date is required");
         }
 
-        return importRepository.findByUser_IdAndDateDateOrderByIdDesc(
+        return importRepository.findImportsByOptionalFilters(
                 request.userId(),
-                request.date()
+                request.date(),
+                request.scraptype_id(),
+                request.customers_id()
         );
     }
-
 
     @Override
     @Transactional
