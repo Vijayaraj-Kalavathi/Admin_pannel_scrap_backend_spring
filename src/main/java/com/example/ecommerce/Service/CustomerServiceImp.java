@@ -69,6 +69,11 @@ public class CustomerServiceImp implements CustomerService {
       existCustomer.setCustomer_Name(customer.getCustomer_Name());
       existCustomer.setAddress(customer.getAddress());
       existCustomer.setGst_No(customer.getGst_No());
+      existCustomer.setPan_no(customer.getPan_no());
+      existCustomer.setState_name(customer.getState_name());
+      existCustomer.setState_code(customer.getState_code());
+      existCustomer.setDistrict_name(customer.getDistrict_name());
+      existCustomer.setDistrict_code(customer.getDistrict_code());
       return  customerrepository.save(existCustomer);
   }
 
