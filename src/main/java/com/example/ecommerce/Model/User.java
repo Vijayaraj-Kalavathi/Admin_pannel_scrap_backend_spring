@@ -16,17 +16,25 @@ public class User {
     private String storeName;
     private String address;
 
+    @Column(nullable = true)
+    private String panNo;
+
+    @Column(nullable = true)
+    private String gstNo;
+
 
     public User() {
     }
 
-    public User(Long id, String username, String password, String role, String storeName, String address) {
+    public User(Long id, String username, String password, String role, String storeName, String address, String panNo, String gstNo) {
         this.id = id;
         this.username = username;
         this.password = password;
         this.role = role;
         this.storeName = storeName;
         this.address = address;
+        this.panNo = panNo;
+        this.gstNo = gstNo;
     }
 
     public Long getId() {
@@ -75,5 +83,21 @@ public class User {
 
     public void setAddress(String address) {
         this.address = address;
+    }
+
+    public String getPanNo() {
+        return panNo;
+    }
+
+    public void setPanNo(String panNo) {
+        this.panNo = panNo;
+    }
+
+    public String getGstNo() {
+        return gstNo;
+    }
+
+    public void setGstNo(String gstNo) {
+        this.gstNo = gstNo;
     }
 }
