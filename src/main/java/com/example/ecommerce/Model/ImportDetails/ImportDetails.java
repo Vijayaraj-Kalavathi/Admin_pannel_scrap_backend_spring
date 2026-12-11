@@ -34,6 +34,9 @@ public class ImportDetails {
     @Column(name = "third_party_exporter", nullable = true)
     private String thirdPartyExporter;
 
+    @Column(name = "vehicle_no", nullable = true)
+    private String vehicle_no;
+
     @Column(nullable = false, precision = 12, scale = 3)
     private BigDecimal weight;
 
@@ -92,6 +95,14 @@ public class ImportDetails {
 
     public void setThirdPartyExporter(String thirdPartyExporter) {
         this.thirdPartyExporter = thirdPartyExporter;
+    }
+
+    public String getVehicle_no() {
+        return vehicle_no;
+    }
+
+    public void setVehicle_no(String vehicle_no) {
+        this.vehicle_no = vehicle_no;
     }
 
     public BigDecimal getWeight() {

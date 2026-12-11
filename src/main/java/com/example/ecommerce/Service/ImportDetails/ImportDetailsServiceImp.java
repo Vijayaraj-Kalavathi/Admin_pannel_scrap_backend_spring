@@ -100,6 +100,7 @@ public class ImportDetailsServiceImp implements ImportDetailsService {
                     request.thirdPartyExporter().trim());
         }
 
+        importDetails.setVehicle_no(request.vehicle_no());
         importDetails.setWeight(request.weight());
         importDetails.setPerKgRate(request.perKgRate());
 
@@ -207,6 +208,7 @@ public class ImportDetailsServiceImp implements ImportDetailsService {
                         : null
         );
 
+        importDetails.setVehicle_no(request.vehicle_no());
         importDetails.setWeight(request.weight());
         importDetails.setPerKgRate(request.perKgRate());
         importDetails.setNetWeightAmount(request.netWeightAmount());

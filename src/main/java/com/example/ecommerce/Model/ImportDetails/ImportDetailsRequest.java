@@ -10,6 +10,7 @@ public record ImportDetailsRequest(
         Long scrapTypeId,
         Long importerId,
         String thirdPartyExporter,
+        String vehicle_no,
         BigDecimal weight,
         BigDecimal perKgRate,
         BigDecimal netWeightAmount
