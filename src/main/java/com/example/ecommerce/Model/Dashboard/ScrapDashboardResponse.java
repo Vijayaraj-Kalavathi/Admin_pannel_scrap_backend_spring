@@ -8,5 +8,7 @@ public record ScrapDashboardResponse(
         List<ScrapTypeSummary> totalScrapCategories,
         Long activeExporters,
         List<CustomerDispatch> totalDispatch,
-        List<MonthlyDispatch> monthlyDispatch
+        List<MonthlyDispatch> monthlyDispatch,
+        ImportDashboardSummary importDashboard,
+        List<DashboardImportDetails> importDetails
 ) {}
