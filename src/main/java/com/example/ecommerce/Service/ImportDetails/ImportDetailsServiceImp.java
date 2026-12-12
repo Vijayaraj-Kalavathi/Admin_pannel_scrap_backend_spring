@@ -39,6 +39,54 @@ public class ImportDetailsServiceImp implements ImportDetailsService {
         this.customerRepository = customerRepository;
     }
 
+    private void calculateGST(
+            ImportDetails importDetails,
+            User user,
+            Customer importer
+    ) {
+
+        BigDecimal gstRate = BigDecimal.valueOf(18);
+        BigDecimal halfRate = BigDecimal.valueOf(9);
+
+        BigDecimal taxableAmount = importDetails.getNetWeightAmount();
+
+        BigDecimal cgst = BigDecimal.ZERO;
+        BigDecimal sgst = BigDecimal.ZERO;
+        BigDecimal igst = BigDecimal.ZERO;
+
+        String sellerState = user.getState_code();
+        String importerState = importer.getState_code();
+
+        if (sellerState == null || importerState == null) {
+            throw new IllegalArgumentException("Seller and importer state are required");
+        }
+
+        if (sellerState.equalsIgnoreCase(importerState)) {
+
+            // Same state: CGST 9% + SGST 9%
+
+            cgst = taxableAmount.multiply(halfRate)
+                    .divide(BigDecimal.valueOf(100), 2,
+                            java.math.RoundingMode.HALF_UP);
+
+            sgst = taxableAmount.multiply(halfRate)
+                    .divide(BigDecimal.valueOf(100), 2,
+                            java.math.RoundingMode.HALF_UP);
+
+        } else {
+
+            // Different state: IGST 18%
+
+            igst = taxableAmount.multiply(gstRate)
+                    .divide(BigDecimal.valueOf(100), 2,
+                            java.math.RoundingMode.HALF_UP);
+        }
+
+        importDetails.setCgstAmount(cgst);
+        importDetails.setSgstAmount(sgst);
+        importDetails.setIgstAmount(igst);
+    }
+
     @Override
     @Transactional
     public ImportDetails createImport(ImportDetailsRequest request) {
@@ -106,6 +154,21 @@ public class ImportDetailsServiceImp implements ImportDetailsService {
 
         // Get amount directly from frontend
         importDetails.setNetWeightAmount(request.netWeightAmount());
+        // Automatic GST calculation
+        if (importDetails.getImporter() != null) {
+
+            calculateGST(
+                    importDetails,
+                    user,
+                    importDetails.getImporter()
+            );
+
+        } else {
+
+            importDetails.setCgstAmount(BigDecimal.ZERO);
+            importDetails.setSgstAmount(BigDecimal.ZERO);
+            importDetails.setIgstAmount(BigDecimal.ZERO);
+        }
 
         return importRepository.save(importDetails);
     }
@@ -212,6 +275,22 @@ public class ImportDetailsServiceImp implements ImportDetailsService {
         importDetails.setWeight(request.weight());
         importDetails.setPerKgRate(request.perKgRate());
         importDetails.setNetWeightAmount(request.netWeightAmount());
+
+        // Automatic GST recalculation
+        if (importDetails.getImporter() != null) {
+
+            calculateGST(
+                    importDetails,
+                    user,
+                    importDetails.getImporter()
+            );
+
+        } else {
+
+            importDetails.setCgstAmount(BigDecimal.ZERO);
+            importDetails.setSgstAmount(BigDecimal.ZERO);
+            importDetails.setIgstAmount(BigDecimal.ZERO);
+        }
 
         return importRepository.save(importDetails);
     }

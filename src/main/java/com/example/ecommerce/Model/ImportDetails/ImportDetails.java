@@ -46,6 +46,15 @@ public class ImportDetails {
     @Column(name = "net_weight_amount", nullable = false, precision = 12, scale = 2)
     private BigDecimal netWeightAmount;
 
+    @Column(name = "cgst_amount", precision = 12, scale = 2)
+    private BigDecimal cgstAmount = BigDecimal.ZERO;
+
+    @Column(name = "sgst_amount", precision = 12, scale = 2)
+    private BigDecimal sgstAmount = BigDecimal.ZERO;
+
+    @Column(name = "igst_amount", precision = 12, scale = 2)
+    private BigDecimal igstAmount = BigDecimal.ZERO;
+
     public ImportDetails() {
     }
 
@@ -127,5 +136,29 @@ public class ImportDetails {
 
     public void setNetWeightAmount(BigDecimal netWeightAmount) {
         this.netWeightAmount = netWeightAmount;
+    }
+
+    public BigDecimal getCgstAmount() {
+        return cgstAmount;
+    }
+
+    public void setCgstAmount(BigDecimal cgstAmount) {
+        this.cgstAmount = cgstAmount;
+    }
+
+    public BigDecimal getSgstAmount() {
+        return sgstAmount;
+    }
+
+    public void setSgstAmount(BigDecimal sgstAmount) {
+        this.sgstAmount = sgstAmount;
+    }
+
+    public BigDecimal getIgstAmount() {
+        return igstAmount;
+    }
+
+    public void setIgstAmount(BigDecimal igstAmount) {
+        this.igstAmount = igstAmount;
     }
 }
